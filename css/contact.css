@@ -1,0 +1,486 @@
+/* === Reset === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+main {
+  flex: 1;
+ 
+}
+ /* ===== Base Styles ===== */
+     * {
+       margin: 0;
+       padding: 0;
+       box-sizing: border-box;
+     }
+     body {
+       font-family: 'Arial', sans-serif;
+       color: #fff;
+       overflow-x: hidden;
+     }
+  /* ===== Navigation ===== */
+.main-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.navbar-logo {
+  height: 4rem;
+}
+
+.navbar-links li {
+  position: relative; /* Needed for ::after */
+}
+
+.navbar-links li a {
+  position: relative;
+  text-decoration: none;
+  color: #2a5eec;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+/* Create underline */
+.navbar-links li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px; /* distance from text */
+  width: 100%;
+  height: 2px;
+  background-color: #FFD700;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+/* Animate underline */
+.navbar-links li a:hover::after {
+  transform: scaleX(1);
+}
+
+.navbar-btn {
+  background: #FFD700;
+  color: #fff !important;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+  flex-shrink: 0;
+  margin-left: 20px;
+}
+
+.navbar-btn:hover {
+  background: #FFD700;
+}
+
+/* Hide mobile header by default */
+.navbar-mobile-header {
+  display: none;
+}
+
+/* Hamburger menu button */
+.navbar-toggle {
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  display: none;
+}
+
+/* Navigation for large screens */
+.navbar-menu {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-menu ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+/* --- Responsive Styles --- */
+@media (max-width: 768px) {
+  .navbar-toggle {
+    display: block;
+  }
+
+  .navbar-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 280px;
+    background: #2a5eec;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 20px;
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    z-index: 2000;
+  }
+
+  .navbar-links {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-top: 20px;
+  }
+
+  .navbar-menu.active {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .navbar-links li {
+    margin: 15px 0;
+  }
+
+  .navbar-links li a {
+    color: #fff;
+  }
+
+  .navbar-mobile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .navbar-mobile-logo {
+    width: 150px;
+    margin-bottom: 15px;
+  }
+
+  .navbar-mobile-header .navbar-btn {
+    width: 100%;
+    text-align: center;
+    background: #f9a825;
+  }
+
+  .navbar-btn {
+    margin-top: 1rem;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+
+
+/* Hero section */
+.contact-us-container {
+   min-height: 600px;
+  background: linear-gradient(rgba(26, 33, 173, 0.2), rgba(11, 36, 179, 0.2)),
+    url("../Images/Youth BG2.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+  color: #fff;
+  margin-top: var(--navbar-height); /* pushes it below fixed navbar */
+}
+
+/* Fix for small screens */
+@media (max-width: 768px) {
+  .contact-us-container {
+    height: auto;              /* don’t force full screen */
+    min-height: 70vh;          /* still gives a tall hero */
+    padding: 80px 20px 40px;   /* add breathing space */
+    margin-top: var(--navbar-height);
+  }
+}
+
+
+.contact-us-content h4 {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+/* === Contact Section === */
+.contact-us {
+  width: 80%;
+  margin: auto;
+  padding: 60px 0;
+}
+/* Contact Row Styling */
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+}
+/* Columns */
+.contact-col {
+  flex-basis: 48%;
+  margin: 20px 0;
+}
+
+@media (max-width: 768px) {
+  .contact-col {
+    flex: 1 1 100%; /* stack on mobile */
+  }
+}
+
+/* Individual Contact Item */
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 25px;
+
+}
+
+/* Icons */
+.contact-item i {
+  font-size: 24px;
+  margin-right: 15px;
+    color: #2563eb;
+  min-width: 30px;
+}
+/* Headings inside contact item */
+.contact-item h5 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111;
+}
+
+/* Paragraphs inside contact item */
+.contact-item p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Contact Form */
+.contact-col form input,
+.contact-col form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+}
+.hero-btn.red-btn {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.hero-btn.red-btn:hover {
+  background: #1742b0;
+}
+
+/* === Map === */
+.location {
+  width: 90%;
+  margin: auto;
+  margin-bottom: 50px;
+}
+.location iframe {
+  width: 100%;
+  height: 350px;
+  border: 0;
+  border-radius: 8px;
+}
+
+
+/* Footer Section */
+.footer {
+  background-color: #2a5eec;
+  color: #fff;
+  padding: 40px 20px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Footer Container */
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 40vh;
+}
+
+/* Individual Column */
+.footer-column {
+  flex: 1 1 220px;
+  min-width: 220px;
+
+}
+
+/* Headings */
+.footer-column h3 {
+  margin-bottom: 15px;
+  font-size: 1.3em;
+  font-weight: 600;
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+  padding-bottom: 8px;
+}
+
+/* Text */
+.footer-column p {
+  font-size: 0.95em;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+/* Social Icons */
+.footer-column .socials {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.footer-column .socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+/* Brand Colors */
+.footer-column .socials a.facebook { background: #000; }
+/*.footer-column .socials a.twitter { background: #000; } */
+.footer-column .socials a.instagram { background: #0077b5; }
+.footer-column .socials a.tiktok { background: #010101; }
+.footer-column .socials a.youtube { background: #ff0000; }
+
+/* Hover effect on socials */
+.footer-column .socials a:hover {
+  transform: translateY(-5px);
+  opacity: 0.9;
+}
+
+/* Quick Links */
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-list li {
+  margin: 10px 0;
+}
+
+.footer-list a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.footer-list a:hover {
+  color: #ffde59;
+  padding-left: 8px;
+}
+
+.footer-list a i {
+  font-size: 1.1em;
+  color: #fff;
+}
+/* Programs Column */
+.programs ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.programs li {
+  margin: 10px 0;
+}
+
+.programs a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.programs a i {
+  font-size: 1.1em;
+  color: #fff; /* highlight icons */
+}
+
+.programs a:hover {
+  color: #ffde59;
+  padding-left: 8px;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  padding-top: 15px;
+}
+
+.footer-bottom p {
+  font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-column {
+    margin-bottom: 20px;
+  }
+
+  .footer-column .socials {
+    justify-content: center;
+  }
+}
+
+
+  .about-us-container h4 {
+    font-size: 2rem;
+  }
+
+  .about-us-container p {
+    font-size: 1rem;
+  }
